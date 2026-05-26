@@ -1,0 +1,689 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:sch0="http://lhsgroup.com/lhsws/money" xmlns:sch1="http://lhsgroup.com/lhsws/svlany" xmlns:sch2="http://ericsson.com/services/ws_CIL_5/sessionchange" xmlns:sch3="http://ericsson.com/services/ws_CIL_5/contractnew" xmlns:sch4="http://ericsson.com/services/ws_CIL_5/contractdeviceadd" xmlns:sch5="http://ericsson.com/services/ws_CIL_5/contractservicesadd" xmlns:sch6="http://ericsson.com/services/ws_CIL_5/contractserviceresourceswrite" xmlns:sch7="http://ericsson.com/services/ws_CIL_5/contractserviceparameterswrite" xmlns:sch8="http://ericsson.com/services/ws_CIL_5/contractwrite" xmlns:sch9="http://ericsson.com/services/ws_CIL_5/contractcreate" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tns="http://ericsson.com/services/ws_CIL_5" targetNamespace="http://ericsson.com/services/ws_CIL_5">
+  <wsdl:types>
+    <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:lhsws="http://lhsgroup.com/lhsws/money" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://lhsgroup.com/lhsws/money"><xs:complexType name="money"><xs:sequence><xs:element name="amount" type="xs:double"/><xs:element name="currency" type="xs:string"/></xs:sequence></xs:complexType></xs:schema>
+    <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:lhsws="http://lhsgroup.com/lhsws/svlany" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://lhsgroup.com/lhsws/svlany"><xs:complexType name="svlany"><xs:sequence><xs:element name="content" type="xs:string"/></xs:sequence></xs:complexType></xs:schema>
+    <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:wsi="http://ericsson.com/services/ws_CIL_5/sessionchange" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://ericsson.com/services/ws_CIL_5/sessionchange"><xs:complexType name="valuesListpartRequest"><xs:all><xs:element name="key" type="xs:string"><xs:annotation><xs:documentation>
+													<![CDATA[<p> Name of the value that shall be changed. See release dependent documentation for supported keys</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element name="value" type="xs:string"><xs:annotation><xs:documentation>
+													<![CDATA[<p>New value for a named value.</p>]]>
+											</xs:documentation></xs:annotation></xs:element></xs:all></xs:complexType><xs:complexType name="valuesRequest"><xs:sequence><xs:element maxOccurs="unbounded" name="item" type="wsi:valuesListpartRequest"/></xs:sequence></xs:complexType><xs:complexType name="sessionChangeRequest"><xs:all><xs:annotation><xs:documentation>
+						<![CDATA[<p>
+						
+						</p>]]>
+				</xs:documentation></xs:annotation><xs:element minOccurs="0" name="values" type="wsi:valuesRequest"/></xs:all></xs:complexType></xs:schema>
+    <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:wsi="http://ericsson.com/services/ws_CIL_5/contractnew" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://ericsson.com/services/ws_CIL_5/contractnew"><xs:complexType name="assignedcoreservicesListpartResponse"><xs:all><xs:element minOccurs="0" name="spcode" type="xs:long"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Service package code (SimpleProduct) </p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="spcodePub" type="xs:string"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Public key of the service package</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="sncode" type="xs:long"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Service code (ProductElement) </p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="sncodePub" type="xs:string"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Public key of the service</p>]]>
+											</xs:documentation></xs:annotation></xs:element></xs:all></xs:complexType><xs:complexType name="assignedcoreservicesResponse"><xs:sequence><xs:element maxOccurs="unbounded" minOccurs="0" name="item" type="wsi:assignedcoreservicesListpartResponse"/></xs:sequence></xs:complexType><xs:complexType name="contractNewResponse"><xs:all><xs:annotation><xs:documentation>
+						<![CDATA[<p>Identifies a contract by the public and private key.</p>]]>
+				</xs:documentation></xs:annotation><xs:element minOccurs="0" name="coId" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Created contract id</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="coIdPub" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Public key of the contract (same as in input or generated) </p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="assignedcoreservices" type="wsi:assignedcoreservicesResponse"/></xs:all></xs:complexType><xs:complexType name="contractNewRequest"><xs:all><xs:annotation><xs:documentation>
+						<![CDATA[<p>Identifies the IVR language by the public or private key.</p>]]>
+				</xs:documentation></xs:annotation><xs:element minOccurs="0" name="accPackId" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>The accounting package identifier. Only to set for a content provider contract</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="accPackIdPub" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>The accounting package public key. Only to set for a content provider contract</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="coTempId" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Private key of a contract template, from which a new contract shall be created.</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="coTempIdPub" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Public key of the contract template.</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="coTrialStartDate" type="xs:date"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Start date of the contract trial</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="firstCsId" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Customer id of the first contract holder</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="firstCsIdPub" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Customers public key</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="csId" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Customer id of the second contract holder</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="csIdPub" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Customers public key</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="contractTypeId" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>contract type private key</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="contractTypeIdPub" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>contract type public key</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="homeBidGroupId" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Home BIG group id</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="foreignBidGroupId" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Foreign BIG group id</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="coIdPub" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Public key of the contract. If this argument isn't entered than public key value will be generated. Public key value can't be changed later.</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="description" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>description of the contract</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="dealerId" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Id of the dealer of the contract</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="dealerIdPub" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Dealers public key</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="sccode" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Technology (Market code)</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="sccodePub" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Public key of the market</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="submId" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>TechnologyFlavour (Submarket code)</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="submIdPub" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Public key of the submarket</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="plcode" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Network code</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="plcodePub" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Public key of the network</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="mainCoId" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Main contract code</p><p>This parameter is used to create an alternate line (AL) contract associated with the given main contract.</p><p>This main contract has to be active and can not have pending requests</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="mainCoIdPub" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Public key of the contract</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="coArchive" type="xs:boolean"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Archive calls</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="coOpDir" type="xs:boolean"><xs:annotation><xs:documentation>
+							<![CDATA[<p>List in operator's directory</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="coPstnDir" type="xs:boolean"><xs:annotation><xs:documentation>
+							<![CDATA[<p>List in PSTN directory</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="rpcode" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Composite product (Rate plan code). Private key.</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="rpcodePub" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Public key of the rateplan</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="extProductId" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>id of external product</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="extProductIdPub" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Public key of the external product</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="coTrial" type="xs:boolean"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Contract trial</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="coTrialEndDate" type="xs:date"><xs:annotation><xs:documentation>
+							<![CDATA[<p>End date of the contract trial</p><p>This argument is mandatory if the value of <code>CO_TRIAL</code> is 'TRUE'</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="anPackageId" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Anonymization of call enabled</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="anPackageIdPub" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Public key of the anonymization package</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="preratedTapRp" type="xs:boolean"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Pre-rated TAP Rateplan Indicator.</p><p>Not applicable for Service Provider and Business Partner contract.</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="autoAssignCoreServ" type="xs:boolean"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Automatical assignment of core services</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="coNonexplServPaymentType" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Indicate the payment type for the non-explicit contracted services.</p><p>
+							Possible values:<ul><li>'R' : Prepaid</li><li>'O' : Postpaid</li><li>'D' - not specified: as in rateplan definition</li></ul></p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="altRpcode" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Alternate rateplan code</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="altRpcodePub" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Public key of the rateplan</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="coSignedDate" type="xs:date"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Date when contract is signed</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="currencyId" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Currency of the following fields:
+							<ul><li>
+							<code>CONTRACT_ALL.CO_CRD_AMOUNT</code>
+							</li><li>
+							<code>CONTRACT_ALL.CO_CRD_AMOUNT_DAY</code>
+							</li><li>
+							<code>CO_IB_THRESHOLD</code>
+							</li><li>
+							<code>MPUFDTAB.UNBILLED_PERIODIC</code>
+							</li><li>
+							<code>MPUFDTAB.UNBILLED_DAY</code>
+							</li></ul>
+							</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="currencyIdPub" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Public key of the currency</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="callDetail" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Indicates if individual calls should be displayed on call detail statement.  Domains:
+							<ul><li>
+							R - on request, i.e. within requests generated for customers
+							</li><li>
+							P - in addition periodically within billing cycle related call detail statement generation requests
+							</li><li>
+							NULL - no call detail statement is generated
+							</li></ul>
+							</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="userinstallationAdr" type="xs:boolean"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Indicates if user/installation address should be printed on call detail statement</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="bmId" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Bill medium private key</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="bmIdPub" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Bill medium public key</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="notificationMediumId" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Bill medium private key.</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="notificationMediumIdPub" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Bill medium public key.</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="chargingPeriodAdjustmentReference" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Charging period adjustment period for services with charging schedule set to "Cut off date related". Domain: 'B' - Billing period reference date (default), 'A' - Contract activation date</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="coEquipmentStatus" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>The status of the equipment.<ul><li>'Y' : Equipment sold</li><li>'V' : Equipment vended</li></ul></p><p>However no validation is provided as this column is not used by BSCS</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="reason" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Reason for the initial (onhold) contract status.</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="ivrLangId" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Identifier of the language to be used in IVR for the current subscription. If not specified the default one will be used.</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="ivrLangIdPub" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Public key of the language</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="sdpId" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>SDP Id</p>]]>
+					</xs:documentation></xs:annotation></xs:element></xs:all></xs:complexType></xs:schema>
+    <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:wsi="http://ericsson.com/services/ws_CIL_5/contractdeviceadd" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://ericsson.com/services/ws_CIL_5/contractdeviceadd"><xs:complexType name="contractDeviceAddResponse"><xs:all><xs:annotation><xs:documentation>
+						<![CDATA[<p>Identifies a dealer with the public or private key.</p>]]>
+				</xs:documentation></xs:annotation><xs:element minOccurs="0" name="dealerId" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Customer id of a dealer linked to the storage medium</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="dealerIdPub" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Dealers public key</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="dealerCode" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Customer code of the dealer assigned to the storage medium</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="cdId" type="xs:integer"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Identification of newly created SIM card (starts with 0)</p>]]>
+					</xs:documentation></xs:annotation></xs:element></xs:all></xs:complexType><xs:complexType name="contractDeviceAddRequest"><xs:all><xs:annotation><xs:documentation>
+						<![CDATA[<p>Identifies a contract with the public or private key.</p>]]>
+				</xs:documentation></xs:annotation><xs:element minOccurs="0" name="resType" type="xs:integer"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Type of the device to be added
+							<ul><li>1 -> Port</li><li>2 -> Storage medium</li></ul>
+							Mandatory if <code>RES_ID</code> or <code>RES_NUM</code> are set.
+							</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="resId" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Id of the device to be added.</p><p>The table and column are dependent on the resource type <code>RES_TYPE</code>:
+							<ul><li>Port -> PORT.PORT_ID</li><li>Storage medium -> STORAGE_MEDIUM.SM_ID</li></ul>
+							</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="resNum" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>New device number.</p><p>Depending on the <code>RES_TYPE</code> this parameter is either the storage medium number or a port number. The value is ignored if <code>RES_ID</code> is set. Otherwise the value is used to determine the related resource.
+							</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="piId" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Pool Issuer ID</p><p>This parameter is used only  if the assignable resource to the product is
+							a Storage Medium, to get it, if the Storage Medium serial number  is not given as parameter.</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="npcode" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p> Numbering plan code</p><p>This field is used only if the assignable resource to the product is Port,  to get a Port</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="npcodePub" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Public key of the payment method</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="hlcode" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>HLR code</p><p>This parameter is used only if a serial number for the resource that should be assigned is not given,
+							to search for the resource</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="hlcodePub" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Public key of the physical HLR</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="smcId" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p> Storage medium class id</p><p>This parameter is used only  if the assignable resource to the product is
+							a Storage Medium, to get a Storage Medium, if the Storage Medium serial number  is not
+							given as parameter.</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="coId" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Contract id</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="coIdPub" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Public key of the contract</p>]]>
+					</xs:documentation></xs:annotation></xs:element></xs:all></xs:complexType></xs:schema>
+    <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:wsi="http://ericsson.com/services/ws_CIL_5/contractservicesadd" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://ericsson.com/services/ws_CIL_5/contractservicesadd"><xs:complexType name="bsgConfigurationListpartRequest"><xs:all><xs:element minOccurs="0" name="bsgId" type="xs:long"><xs:annotation><xs:documentation>
+																			<![CDATA[<p> BSG id </p>]]>
+																	</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="preferedCugId" type="xs:long"><xs:annotation><xs:documentation>
+																			<![CDATA[<p> Prefered CUG for this BSG, -1 for NONE</p>]]>
+																	</xs:documentation></xs:annotation></xs:element></xs:all></xs:complexType><xs:complexType name="bsgConfigurationRequest"><xs:sequence><xs:element maxOccurs="unbounded" minOccurs="0" name="item" type="wsi:bsgConfigurationListpartRequest"/></xs:sequence></xs:complexType><xs:complexType name="basicservicegroupassigmentsRequest"><xs:sequence><xs:element maxOccurs="unbounded" minOccurs="0" name="bsgId" type="xs:long"/></xs:sequence></xs:complexType><xs:complexType name="cugMembershipsListpartRequest"><xs:all><xs:element minOccurs="0" name="cugId" type="xs:long"><xs:annotation><xs:documentation>
+																			<![CDATA[<p> CUG id </p>]]>
+																	</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="basicservicegroupassigments" type="wsi:basicservicegroupassigmentsRequest"/></xs:all></xs:complexType><xs:complexType name="cugMembershipsRequest"><xs:sequence><xs:element maxOccurs="unbounded" minOccurs="0" name="item" type="wsi:cugMembershipsListpartRequest"/></xs:sequence></xs:complexType><xs:complexType name="portsListpartRequest"><xs:all><xs:element minOccurs="0" name="portId" type="xs:long"><xs:annotation><xs:documentation>
+																			<![CDATA[<p>Port id</p>]]>
+																	</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="npcode" type="xs:long"><xs:annotation><xs:documentation>
+																			<![CDATA[<p>Numbering plan of the port (ResourceRegulation)</p><p>Mandatory if the port must be determined by the system</p>]]>
+																	</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="npcodePub" type="xs:string"><xs:annotation><xs:documentation>
+																			<![CDATA[<p>Public key of the payment method</p>]]>
+																	</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="extResourceTypeCode" type="xs:string"><xs:annotation><xs:documentation>
+																			<![CDATA[<p>The external resource types. Must be set if external service is set.</p>]]>
+																	</xs:documentation></xs:annotation></xs:element></xs:all></xs:complexType><xs:complexType name="portsRequest"><xs:sequence><xs:element maxOccurs="unbounded" minOccurs="0" name="item" type="wsi:portsListpartRequest"/></xs:sequence></xs:complexType><xs:complexType name="directoryNumbersListpartRequest"><xs:all><xs:element minOccurs="0" name="dnId" type="xs:long"><xs:annotation><xs:documentation>
+																			<![CDATA[<p>Directory number id</p>]]>
+																	</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="mainDirnum" type="xs:boolean"><xs:annotation><xs:documentation>
+																			<![CDATA[<p>Main directory number</p>]]>
+																	</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="dirnumOnBill" type="xs:boolean"><xs:annotation><xs:documentation>
+																			<![CDATA[<p><code>DIRNUM_ON_BILL</code> indicates if the directory number is marked as shown on bill</p>]]>
+																	</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="bccode" type="xs:long"><xs:annotation><xs:documentation>
+																			<![CDATA[<p>Bearer capability code</p>]]>
+																	</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="lowerExt" type="xs:string"><xs:annotation><xs:documentation>
+																			<![CDATA[<p>Lowest variable part of assigned block</p>]]>
+																	</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="upperExt" type="xs:string"><xs:annotation><xs:documentation>
+																			<![CDATA[<p>Highest variable part of assigned block</p>]]>
+																	</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="hmcode" type="xs:long"><xs:annotation><xs:documentation>
+																			<![CDATA[<p>Logical HLR code</p><p>Only considered if the directory number must be determined by the system</p>]]>
+																	</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="hmcodePub" type="xs:string"><xs:annotation><xs:documentation>
+																			<![CDATA[<p>Public key of the logical HLR</p>]]>
+																	</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="dnType" type="xs:long"><xs:annotation><xs:documentation>
+																			<![CDATA[<p>Directory number type</p><p>Only considered if the directory number must be determined by the system</p>]]>
+																	</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="npcode" type="xs:long"><xs:annotation><xs:documentation>
+																			<![CDATA[<p>Numbering plan of the directory number (ResourceRegulation)</p><p>Mandatory if the directory number must be determined by the system</p>]]>
+																	</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="npcodePub" type="xs:string"><xs:annotation><xs:documentation>
+																			<![CDATA[<p>Public key of the payment method</p>]]>
+																	</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="linkedPublicDnId" type="xs:long"><xs:annotation><xs:documentation>
+																			<![CDATA[<p>Linked Public Directory Number Id(MSISDN): This field must be given when we want to assign a Private Number to the VPN Access Service</p>]]>
+																	</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="vpnId" type="xs:long"><xs:annotation><xs:documentation>
+																			<![CDATA[<p>This field must be given when we want to assign VPN Numbers or Private Numbers</p>]]>
+																	</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="vpnIdPub" type="xs:string"><xs:annotation><xs:documentation>
+																			<![CDATA[<p>Public key of the VPN</p>]]>
+																	</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="extResourceTypeCode" type="xs:string"><xs:annotation><xs:documentation>
+																			<![CDATA[<p>The external resource types. Must be set if external service is set.</p>]]>
+																	</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="portingRequestId" type="xs:long"><xs:annotation><xs:documentation>
+																			<![CDATA[<p>Identifies the porting request. Used in case of import directory number.</p>]]>
+																	</xs:documentation></xs:annotation></xs:element></xs:all></xs:complexType><xs:complexType name="directoryNumbersRequest"><xs:sequence><xs:element maxOccurs="unbounded" minOccurs="0" name="item" type="wsi:directoryNumbersListpartRequest"/></xs:sequence></xs:complexType><xs:complexType name="servicesListpartRequest"><xs:all><xs:element minOccurs="0" name="extServiceId" type="xs:long"><xs:annotation><xs:documentation>
+													<![CDATA[<p>id of external service</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="extServiceIdPub" type="xs:string"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Public key of the external service</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="spcode" type="xs:long"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Service package code (SimpleProduct)</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="spcodePub" type="xs:string"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Public key of the service package</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="sncode" type="xs:long"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Service code (ProductElement)</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="sncodePub" type="xs:string"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Public key of the service</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element name="profileId" type="xs:long"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Profile id</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="cosActivationDate" type="xs:date"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Activation date for status change.</p><p>If this argument is not given the service remains on hold.</p><p>The column VALID_FROM_DATE will be filled only when the provisioning request is finished.</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="cosTemplId" type="xs:long"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Template id of the parameters</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="cosSubfeeOvw" type="xs:double"><xs:annotation><xs:documentation>
+													<![CDATA[<p>One-time charge (formerly: subscription fee)</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="cosSubfeeOvwType" type="xs:string"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Type of the one-time charge (formerly: subscription fee):
+													
+													<ul><li>"A" -> one-time charge (<code>COS_SUBFEE_OVW</code>) is an absolute (lump sum) amount</li><li>"R" -> one-time charge (<code>COS_SUBFEE_OVW</code>) is a relative (percentage) amount</li></ul>
+													</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="cosAccfeeOvwValidFrom" type="xs:dateTime"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Valid from date of the overwritten recurring charge. F00407747 PC15267</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="cosAccfeeOvw" type="xs:double"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Recurring charge (formerly: access fee)</p><p>Mandatory if <code>COS_ACCFEE_OVW_TYPE</code> and/or <code>COS_ACCFEE_OVW_PRD</code> is not null</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="cosAccfeeOvwType" type="xs:string"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Type of the recurring charge (formerly: access fee):
+													
+													<ul><li>"A" -> recurring charge  (<code>COS_ACCFEE_OVW</code>) is an absolute (lump sum) amount</li><li>"R" -> recurring charge (<code>COS_ACCFEE_OVW</code>) is a relative (percentage) amount</li></ul>
+													
+													</p><p>The default value is configurable in <code>Registry_CMS_Contract.xml</code> with the key Contract Settings: <code>DEFAULT_ACCFEE_OVW_TYPE</code>.</p><p>If this key is missing it is defaulted to "A" in the code</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="cosAccfeeOvwPrd" type="xs:integer"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Number of billing cycles to bill the modified recurring charge (formerly: access fee).</p><p>-1 means indefinitly</p><p>The default value is configurable in <code>Registry_CMS_Contract.xml</code> with the key Contract Settings: <code>DEFAULT_ACCFEE_OVW_PRD</code>.</p><p>If this key is missing it is defaulted to 1 in the code</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="advanceAccessOvw" type="xs:double"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Advance recurring charge (formerly: access fee)</p><p>Mandatory if <code>ADVANCE_ACCESS_OVW_TYPE</code> and/or <code>ADVANCE_ACCESS_OVW_PRD</code> is not null</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="advanceAccessOvwType" type="xs:string"><xs:annotation><xs:documentation>
+													<![CDATA[<p> Type of the advance recurring charge (formerly: access fee):
+													
+													<ul><li>"A" -> advance recurring charge  (<code>ADVANCE_ACCESS_OVW</code>) is an absolute (lump sum) amount</li><li>"R" -> advance recurring charge  (<code>ADVANCE_ACCESS_OVW</code>) is a relative (percentage) amount</li></ul>
+													
+													</p><p>The default value is configurable in Registry_CMS_Contract.xml with the key Contract Settings: DEFAULT_ADVANCE_ACCESS_OVW_TYPE. If this key is missing it is defaulted to "A" in the code</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="advanceAccessOvwPrd" type="xs:integer"><xs:annotation><xs:documentation>
+													<![CDATA[<p>	Number of billing cycles to bill the modified advance recurring charge (formerly: access fee)</p><p>-1 means indefinitly</p><p>The default value is configurable in <code>Registry_CMS_Contract.xml</code> with the key Contract Settings: <code>DEFAULT_ADVANCE_ACCESS_OVW_PRD</code>.</p><p>If this key is missing it is defaulted to 1 in the code</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="cosQuantity" type="xs:integer"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Quantity for selling goods VAS</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="cosTrialEndDate" type="xs:date"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Service trial end date</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="csPaymentConditionUsgInd" type="xs:integer"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Payment condition indicator for usage charges.<ul><li>1 - postpaid</li><li>2 - prepaid</li></ul></p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="csPrepaidTpId" type="xs:long"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Prepaid time package identifier.</p><p>Can be given only if <code>CS_PREPAID_IND</code> is set to true or the service is already set as prepaid.</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="csPrepaidTpIdPub" type="xs:string"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Public key of the time package</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="csTypeOfControl" type="xs:integer"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Type of control of a service. <ul><li>1 - Online</li><li>2 - Offline</li></ul> </p><p>For prepaid service is only Online allowed.</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="csPaymentConditionOnetimeRec" type="xs:integer"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Payment option for one time and recurring charges.<ul><li>1 - Postpaid</li><li>2 - Prepaid</li></ul></p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="chargingSchedule" type="xs:string"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Charging schedule.<ul><li>'C' - Cut off date related</li><li>'B' - Billing run related</li></ul></p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="indCharging" type="xs:boolean"><xs:annotation><xs:documentation>
+													<![CDATA[<p>True - the recurring charge has an individual charging-period.Enable for license LHS_BSCS_PC13849.</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="chargeIntervalLength" type="xs:integer"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Interval length or charging-offset period for the specification of overwritten recurring charges.Enable for license LHS_BSCS_PC13849.</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="waitPeriodLength" type="xs:integer"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Waiting Period or initial invoicing date for the specification of overwritten recurring charges.Enable for license LHS_BSCS_PC13849.</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="indChargingValidTo" type="xs:dateTime"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Valid to date of the individual charging. Enable for license LHS_BSCS_PC13849.</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="directoryNumbers" type="wsi:directoryNumbersRequest"/><xs:element minOccurs="0" name="ports" type="wsi:portsRequest"/><xs:element minOccurs="0" name="cugMemberships" type="wsi:cugMembershipsRequest"/><xs:element minOccurs="0" name="bsgConfiguration" type="wsi:bsgConfigurationRequest"/><xs:element minOccurs="0" name="userReason" type="xs:long"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Reason for the service status. This can be either the reason for the onhold status or for the activation in case EFFECTIVE_DATE or COS_ACTIVATION_DATE is set. The value of this parameter is a reason code from REASONSTATUS_ALL table</p>]]>
+											</xs:documentation></xs:annotation></xs:element></xs:all></xs:complexType><xs:complexType name="servicesRequest"><xs:sequence><xs:element maxOccurs="unbounded" minOccurs="0" name="item" type="wsi:servicesListpartRequest"/></xs:sequence></xs:complexType><xs:complexType name="contractServicesAddRequest"><xs:all><xs:annotation><xs:documentation>
+						<![CDATA[<p>Identifies a contract with the public or private key.</p><p>Mandatory if no other contract-related command containing this information (such as <code>CONTRACT.READ</code>) has been executed before.</p>]]>
+				</xs:documentation></xs:annotation><xs:element minOccurs="0" name="services" type="wsi:servicesRequest"/><xs:element minOccurs="0" name="instanceId" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Identifier of the instance</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="instanceIdPub" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Public key of the instance.</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="requestIdPub" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Request public key that is unique among all MVNE/MVNO instances.</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="effectiveDate" type="xs:dateTime"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Effective date of the MVNO request.</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="coId" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Contract id</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="coIdPub" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Public key of the contract</p>]]>
+					</xs:documentation></xs:annotation></xs:element></xs:all></xs:complexType></xs:schema>
+    <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:wsi="http://ericsson.com/services/ws_CIL_5/contractserviceresourceswrite" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://ericsson.com/services/ws_CIL_5/contractserviceresourceswrite"><xs:complexType name="portsListpartRequest"><xs:all><xs:element minOccurs="0" name="portId" type="xs:long"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Port id</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="portNum" type="xs:string"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Port number</p><p>This argument is used only to modify the status of a port.</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="status" type="xs:integer"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Port status
+													<ul><li>2 -> Active</li><li>4 -> Deactive</li><li>6 -> Removed</li></ul>
+													</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="retention" type="xs:integer"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Retention mode:
+													<ul><li>0 -> No retention</li><li>1 -> With hold</li><li>2 -> Return to same dealer</li><li>3 -> Return to different dealer</li></ul>
+													Only considered if the value of <code>STATUS</code> is 6.</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="npcode" type="xs:long"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Numbering plan of the port (ResourceRegulation)</p><p>Mandatory if the port must be determined by the system </p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="npcodePub" type="xs:string"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Public key of the payment method</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="extResourceTypeCode" type="xs:string"><xs:annotation><xs:documentation>
+													<![CDATA[<p>The external resource types. Must be set if external service is set.</p>]]>
+											</xs:documentation></xs:annotation></xs:element></xs:all></xs:complexType><xs:complexType name="portsRequest"><xs:sequence><xs:element maxOccurs="unbounded" minOccurs="0" name="item" type="wsi:portsListpartRequest"/></xs:sequence></xs:complexType><xs:complexType name="directoryNumbersListpartRequest"><xs:all><xs:element minOccurs="0" name="dnId" type="xs:long"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Directory number id.</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="dirnum" type="xs:string"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Directory number (MSISDN)</p><p>This argument must be used only in for deassignment or modification of resource. For assignment, use <code>DN_ID</code>
+													</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="isVanity" type="xs:boolean"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Flag to identify if the res_num given is a vanity num
+													This value will only be taken in account if the NPCODE is given</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="retention" type="xs:integer"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Retention mode:
+													<ul><li>0 -> No retention</li><li>1 -> With hold</li><li>2 -> Return to same dealer</li><li>3 -> Return to different dealer</li></ul>Only considered if the directory number is going to be deassigned.</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="mainDirnum" type="xs:boolean"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Main directory number</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="dirnumOnBill" type="xs:boolean"><xs:annotation><xs:documentation>
+													<![CDATA[<p>DIRNUM_ON_BILL indicates  if the directory number is marked as shown on bill</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="bccode" type="xs:long"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Bearer capability code</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="lowerExt" type="xs:string"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Lowest variable part of assigned block</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="upperExt" type="xs:string"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Highest variable part of assigned block</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="hmcode" type="xs:long"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Logical HLR code</p><p>Only considered if the directory number must be determined by the system,
+													i.e., <code>DN_ID</code> and <code>DIRNUM</code> are not given.</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="hmcodePub" type="xs:string"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Public key of the logical HLR</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="dnType" type="xs:long"><xs:annotation><xs:documentation>
+													<![CDATA[<p>	Directory number type</p><p>Only considered if the directory number must be determined by the system
+													i.e., <code>RES_ID</code> and <code>DIRNUM</code> are not given.</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="npcode" type="xs:long"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Numbering plan of the directory number (ResourceRegulation)</p><p>Mandatory if the directory number must be determined by the system
+													i.e., <code>DN_ID</code> and <code>DIRNUM</code> are not given.</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="npcodePub" type="xs:string"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Public key of the payment method</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="linkedPublicDnId" type="xs:long"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Linked Public Directory Number Id (MSISDN): This field must be given when we want to assign a Private Number to the VPN Access Service or
+													when we want to replace the Public Number of a already assigned Private Number</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="extResourceTypeCode" type="xs:string"><xs:annotation><xs:documentation>
+													<![CDATA[<p>The external resource types. Must be set if external service is set.</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="portingRequestId" type="xs:long"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Identifies the porting request. Used in case of directory number replacement.</p>]]>
+											</xs:documentation></xs:annotation></xs:element></xs:all></xs:complexType><xs:complexType name="directoryNumbersRequest"><xs:sequence><xs:element maxOccurs="unbounded" minOccurs="0" name="item" type="wsi:directoryNumbersListpartRequest"/></xs:sequence></xs:complexType><xs:complexType name="contractServiceResourcesWriteRequest"><xs:all><xs:annotation><xs:documentation>
+						<![CDATA[<p>Identifies a contract with the public or private key.</p>]]>
+				</xs:documentation></xs:annotation><xs:element minOccurs="0" name="sncode" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Service code (ProductElement)</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="sncodePub" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Public key of the service</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="extServiceId" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>id of external service</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="extServiceIdPub" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Public key of the external service</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element name="profileId" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Profile id</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="directoryNumbers" type="wsi:directoryNumbersRequest"/><xs:element minOccurs="0" name="ports" type="wsi:portsRequest"/><xs:element minOccurs="0" name="instanceId" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Identifier of the instance</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="instanceIdPub" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Public key of the instance.</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="requestIdPub" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Request public key that is unique among all MVNE/MVNO instances.</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="effectiveDate" type="xs:dateTime"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Effective date of the MVNO request.</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="coId" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Contract id</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="coIdPub" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Public key of the contract</p>]]>
+					</xs:documentation></xs:annotation></xs:element></xs:all></xs:complexType></xs:schema>
+    <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:wsi="http://ericsson.com/services/ws_CIL_5/contractserviceparameterswrite" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://ericsson.com/services/ws_CIL_5/contractserviceparameterswrite"><xs:complexType name="multValuesListpartRequest"><xs:all><xs:element minOccurs="0" name="valueSeqno" type="xs:long"><xs:annotation><xs:documentation>
+																									<![CDATA[<p>Number of the parameter value.</p>]]>
+																							</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="value" type="xs:string"><xs:annotation><xs:documentation>
+																									<![CDATA[<p>Parameter's new  value.
+																									<ul><li> In case of ListBox type, should be the sequence number of the desired value, returned by PARAMETER.READ.</li><li> In case the value string represents a date value, the following format should be used : dd/MM/yyyy HH:mm:ss</li></ul>
+																									</p>]]>
+																							</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="valuePub" type="xs:string"><xs:annotation><xs:documentation>
+																									<![CDATA[<p>Public key of the parameter value.</p>]]>
+																							</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="valueDes" type="xs:string"><xs:annotation><xs:documentation>
+																									<![CDATA[<p>Parameter value description.</p>]]>
+																							</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="validFrom" type="xs:date"><xs:annotation><xs:documentation>
+																									<![CDATA[<p>The date from which this value shall be valid from. Should be used only for parameters on free unit services! Only supported for action m and single value parameters. In all other cases, the column PARAMETER_VALUE.PRM_VALID_FROM GMD is filled by GMD after processing the GMD request. </p>]]>
+																							</xs:documentation></xs:annotation></xs:element></xs:all></xs:complexType><xs:complexType name="multValuesRequest"><xs:sequence><xs:element maxOccurs="unbounded" minOccurs="0" name="item" type="wsi:multValuesListpartRequest"/></xs:sequence></xs:complexType><xs:complexType name="targetParamValuesListpartRequest"><xs:all><xs:element minOccurs="0" name="targetSiblingNo" type="xs:long"><xs:annotation><xs:documentation>
+																			<![CDATA[<p>Number of the set for the following new added value(s).</p>]]>
+																	</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="multValues" type="wsi:multValuesRequest"/></xs:all></xs:complexType><xs:complexType name="targetParamValuesRequest"><xs:sequence><xs:element maxOccurs="unbounded" minOccurs="0" name="item" type="wsi:targetParamValuesListpartRequest"/></xs:sequence></xs:complexType><xs:complexType name="paramValuesListpartRequest"><xs:all><xs:element name="cosAction" type="xs:string"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Action to perform.
+													
+													<ul><li>i 	- Initialize the first version of the service's parameters. None of the following parameters is required. The default values are assigned from the specified TEMPLATE_ID.
+													After initializing, the CONTRACT_SERVICE_PARAMETER.READ SL command can be used.</li><li>a	- Activate/Add parameter to service. To add a set of children of the top-level : PRM_NO
+													- To add a a set of a complex parameter which is not top-level : PRM_NO, COMPLEX_SEQNO,COMPLEX_LEVEL,SIBLING_SEQNO,PARENT_SEQNO
+													In this case, the specified IDs will identify the parent node to which a set of children will be added. The TARGET_PARAM_VALUES must be empty.
+													- To add a value to a simple, multiple value parameter : PRM_NO, COMPLEX_SEQNO,COMPLEX_LEVEL,SIBLING_SEQNO,PARENT_SEQNO
+													In this case, VALUE_SEQNO must be empty, VALUE and VALUE_DES must be set, TARGET_PARAM_VALUES list must contain only one element</li><li>d 	- Deactivate/Delete parameter from service. To delete a a set of a complex parameter : PRM_NO, COMPLEX_SEQNO,COMPLEX_LEVEL,SIBLING_SEQNO,PARENT_SEQNO
+													In this case, the specified IDs will identify the parent node who's set of children will be deleted. The MULT_VALUES list must be empty.
+													The TARGET_PARAM_VALUES must have one element. The TARGET_SIBLING_NO identifies the set to be deleted.
+													- To delete a value of a simple, multiple values parameter : PRM_NO, COMPLEX_SEQNO,COMPLEX_LEVEL,SIBLING_SEQNO,PARENT_SEQNO
+													In this case, VALUE_SEQNO identifies the value to be deleted.  If VALUE_SEQNO is set to a null value, then, all values will be deleted. TARGET_PARAM_VALUES must contain exactly one element.</li><li>m	- Modify service parameter. To modify a value of a simple, single entry parameter : PRM_NO, COMPLEX_SEQNO,COMPLEX_LEVEL,SIBLING_SEQNO,PARENT_SEQNO
+													Only simple, single entry parameters can be modified. The IDs identify the parameter to be modified. VALUE and VALUE_DES must be set.</li></ul>
+													</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="prmNo" type="xs:long"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Sequence number of the parameter within the service.</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="complexNo" type="xs:long"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Sequence number of the node within the hierarchy.</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="complexLevel" type="xs:long"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Level of the node in the hierarchy.</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="siblingNo" type="xs:long"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Number of the set that this node belongs to.</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="parentNo" type="xs:long"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Number of the set from the parent that this node belongs to.</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="targetParamValues" type="wsi:targetParamValuesRequest"/></xs:all></xs:complexType><xs:complexType name="paramValuesRequest"><xs:sequence><xs:element maxOccurs="unbounded" minOccurs="0" name="item" type="wsi:paramValuesListpartRequest"/></xs:sequence></xs:complexType><xs:complexType name="contractServiceParametersWriteRequest"><xs:all><xs:annotation><xs:documentation>
+						<![CDATA[<p>Identifies a contract with the public or private key.</p>]]>
+				</xs:documentation></xs:annotation><xs:element minOccurs="0" name="spcode" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Service package code.</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="spcodePub" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Public key of the service package</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="sncode" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Service code.</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="sncodePub" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Public key of the service</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="extServiceId" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>id of external service</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="extServiceIdPub" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Public key of the external service</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element name="profileId" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Profile ID.</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="templId" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Service parameter template ID.</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="paramValues" type="wsi:paramValuesRequest"/><xs:element minOccurs="0" name="instanceId" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Identifier of the instance</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="instanceIdPub" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Public key of the instance.</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="requestIdPub" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Request public key that is unique among all MVNE/MVNO instances.</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="effectiveDate" type="xs:dateTime"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Effective date of the MVNO request.</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="coId" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Contract identifier. None given means new contract.</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="coIdPub" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Public key of the contract</p>]]>
+					</xs:documentation></xs:annotation></xs:element></xs:all></xs:complexType></xs:schema>
+    <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:wsi="http://ericsson.com/services/ws_CIL_5/contractwrite" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://ericsson.com/services/ws_CIL_5/contractwrite"><xs:complexType name="autoassignedservicesListpartResponse"><xs:all><xs:element minOccurs="0" name="spcode" type="xs:long"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Service package code (SimpleProduct) </p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="spcodePub" type="xs:string"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Public key of the service package</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="sncode" type="xs:long"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Service code (ProductElement) </p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="sncodePub" type="xs:string"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Public key of the service</p>]]>
+											</xs:documentation></xs:annotation></xs:element></xs:all></xs:complexType><xs:complexType name="autoassignedservicesResponse"><xs:sequence><xs:element maxOccurs="unbounded" minOccurs="0" name="item" type="wsi:autoassignedservicesListpartResponse"/></xs:sequence></xs:complexType><xs:complexType name="contractWriteResponse"><xs:all><xs:annotation><xs:documentation>
+						<![CDATA[<p>This command returns a list with services that have been automatically assigned to the contract</p>]]>
+				</xs:documentation></xs:annotation><xs:element minOccurs="0" name="autoassignedservices" type="wsi:autoassignedservicesResponse"/></xs:all></xs:complexType><xs:complexType name="coDevRetentionsListpartRequest"><xs:all><xs:element minOccurs="0" name="retention" type="xs:integer"><xs:annotation><xs:documentation>
+													<![CDATA[<p> Retention mode of the device
+													<ul><li>0 -> No retention</li><li>1 -> With hold</li><li>2 -> Return to same dealer</li><li>3 -> Return to different dealer</li></ul>
+													</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="cdId" type="xs:integer"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Identification of the SIM card (starts with 0).</p>]]>
+											</xs:documentation></xs:annotation></xs:element></xs:all></xs:complexType><xs:complexType name="coDevRetentionsRequest"><xs:sequence><xs:element maxOccurs="unbounded" minOccurs="0" name="item" type="wsi:coDevRetentionsListpartRequest"/></xs:sequence></xs:complexType><xs:complexType name="contractWriteRequest"><xs:all><xs:annotation><xs:documentation>
+						<![CDATA[<p>Identifies a MVNE/MVNO instance by the public or private key.</p>]]>
+				</xs:documentation></xs:annotation><xs:element minOccurs="0" name="accPackId" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>The accounting package identifier. Filled only for a content provider contract.</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="commonRefData" type="xs:boolean"><xs:annotation><xs:documentation>
+							<![CDATA[<p>contract data is common reference data</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="coTrialStartDate" type="xs:date"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Start date of the contract trial</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="homeBidGroupId" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Home BIG group id</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="foreignBidGroupId" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Foreign BIG group id</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="coTrialEndDate" type="xs:date"><xs:annotation><xs:documentation>
+							<![CDATA[<p>trial end date</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="dealerId" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Id of the dealer of the contract</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="dealerIdPub" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Dealers public key</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="description" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>description</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="coArchive" type="xs:boolean"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Archive calls</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="coOpDir" type="xs:boolean"><xs:annotation><xs:documentation>
+							<![CDATA[<p>List in operator's directory</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="coPstnDir" type="xs:boolean"><xs:annotation><xs:documentation>
+							<![CDATA[<p>List in PSTN directory</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="coStatus" type="xs:integer"><xs:annotation><xs:documentation>
+							<![CDATA[<p>New status for the contract.<ul><li>activation = 2</li><li>suspension = 3</li><li>deactive   = 4</li></ul>
+							</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="reason" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Reason for the new Status. The reason must fit to the new status, delivered in <code>REASONS.READ RS_STATUS</code> where the contract status maps to the following <code>RS_STATUS</code> values:
+							<ul><li>1 -> o (onhold)</li><li>2 -> a (activation)</li><li>2 -> r (reactivation)</li><li>3 -> s (suspension)</li><li>4 -> d (deactivation)</li></ul>
+							</p><p>This argument makes only sense if the argument <code>CO_STATUS</code> is given.</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="reasonShdes" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Reason short description representing the public key of a reason.</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="validFrom" type="xs:dateTime"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Date when the new Status will be valid.</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="coDevRetention" type="xs:integer"><xs:annotation><xs:documentation>
+							<![CDATA[<p> Retention mode of the device
+							<ul><li>0 -> No retention</li><li>1 -> With hold</li><li>2 -> Return to same dealer</li><li>3 -> Return to different dealer</li></ul>
+							</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="coDevRetentions" type="wsi:coDevRetentionsRequest"/><xs:element minOccurs="0" name="coDnRetention" type="xs:integer"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Retention mode of the directory number.<ul><li>0 -> No retention</li><li>1 -> With hold</li><li>2 -> Return to same dealer</li><li>3 -> Return to different dealer</li></ul></p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="coPortRetention" type="xs:integer"><xs:annotation><xs:documentation>
+							<![CDATA[<p> Retention mode of the port<ul><li>0 -> No retention</li><li>1 -> With hold</li><li>2 -> Return to same dealer</li><li>3 -> Return to different dealer</li></ul>
+							</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="anPackageId" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Anonymization</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="anPackageIdPub" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Public key of the anonymization package</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="altRpcode" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Alternate rateplan code</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="altRpcodePub" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Public key of the rateplan</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="coNonexplServPaymentType" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Indicate the payment type for the non-explicit contracted services.</p><p>
+							Possible values:<ul><li>'R' : Prepaid</li><li>'O' : Postpaid</li><li>'D' - not specified: as in rateplan definition</li></ul></p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="preratedTapRp" type="xs:boolean"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Use Pre-rated TAP Rateplan.</p><p>This parameter can only be set if the flag <code>NTWK_PRERATED_TAP_RP</code> in <code>NETWORKS.READ</code> is set to true.</p><p>Not applicable for Service Provider and Business Partner contract.</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="coSignedDate" type="xs:date"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Date when contract is signed</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="currencyId" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Currency of the following fields:
+							<ul><li>
+							<code>CONTRACT_ALL.CO_CRD_AMOUNT</code>
+							</li><li>
+							<code>CONTRACT_ALL.CO_CRD_AMOUNT_DAY</code>
+							</li><li>
+							<code>CO_IB_THRESHOLD</code>
+							</li><li>
+							<code>MPUFDTAB.UNBILLED_PERIODIC</code>
+							</li><li>
+							<code>MPUFDTAB.UNBILLED_DAY</code>
+							</li></ul>
+							</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="currencyIdPub" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Public key of the currency</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="coId" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Contract id </p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="coIdPub" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Public key of the contract</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="callDetail" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Indicates if individual calls should be displayed on call detail statement.  Domains:
+							<ul><li>
+							R - on request, i.e. within requests generated for customers
+							</li><li>
+							P - in addition periodically within billing cycle related call detail statement generation requests
+							</li><li>
+							NULL - no call detail statement is generated
+							</li></ul>
+							</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="userinstallationAdr" type="xs:boolean"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Indicates if user/installation address should be printed on call detail statement</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="bmId" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Bill medium private key</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="bmIdPub" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Bill medium public key</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="notificationMediumId" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Bill medium private key.</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="notificationMediumIdPub" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Bill medium public key.</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="chargingPeriodAdjustmentReference" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Charging period adjustment period for services with charging schedule set to "Cut off date related". Domain: 'B' - Billing period reference date, 'A' - Contract activation date</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="coEquipmentStatus" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>The status of the equipment.<ul><li>'Y' : Equipment sold</li><li>'V' : Equipment vended</li></ul></p><p>However no validation is provided as this column is not used by BSCS</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="earliestEndDate" type="xs:date"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Earliest contract end date.</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="portingRequestId" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Identifies the porting request. Used in case of export directory number and contract deactivation.</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="ivrBarringDate" type="xs:dateTime"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Date until the IVR will ignore calls incoming from this contract.</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="ivrLangId" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Identifier of the language to be used in IVR for the current subscription. If not specified the default one will be used.</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="ivrLangIdPub" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Public key of the language</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="instanceId" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Identifier of the instance</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="instanceIdPub" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Public key of the instance.</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="requestIdPub" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Request public key that is unique among all MVNE/MVNO instances.</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="effectiveDate" type="xs:dateTime"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Effective date of the MVNO request.</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="sdpId" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>SDP Id, only for Charging sytem integration. Can be changed only for onhold contracts.</p>]]>
+					</xs:documentation></xs:annotation></xs:element></xs:all></xs:complexType></xs:schema>
+    <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:contractdeviceadd="http://ericsson.com/services/ws_CIL_5/contractdeviceadd" xmlns:contractnew="http://ericsson.com/services/ws_CIL_5/contractnew" xmlns:contractserviceparameterswrite="http://ericsson.com/services/ws_CIL_5/contractserviceparameterswrite" xmlns:contractserviceresourceswrite="http://ericsson.com/services/ws_CIL_5/contractserviceresourceswrite" xmlns:contractservicesadd="http://ericsson.com/services/ws_CIL_5/contractservicesadd" xmlns:contractwrite="http://ericsson.com/services/ws_CIL_5/contractwrite" xmlns:sessionchange="http://ericsson.com/services/ws_CIL_5/sessionchange" xmlns:wsi="http://ericsson.com/services/ws_CIL_5/contractcreate" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://ericsson.com/services/ws_CIL_5/contractcreate"><xs:import namespace="http://ericsson.com/services/ws_CIL_5/sessionchange"/><xs:import namespace="http://ericsson.com/services/ws_CIL_5/contractnew"/><xs:import namespace="http://ericsson.com/services/ws_CIL_5/contractdeviceadd"/><xs:import namespace="http://ericsson.com/services/ws_CIL_5/contractservicesadd"/><xs:import namespace="http://ericsson.com/services/ws_CIL_5/contractserviceresourceswrite"/><xs:import namespace="http://ericsson.com/services/ws_CIL_5/contractserviceparameterswrite"/><xs:import namespace="http://ericsson.com/services/ws_CIL_5/contractwrite"/><xs:element name="contractCreateRequest" type="wsi:contractCreateRequest"/><xs:element name="contractCreateResponse" type="wsi:contractCreateResponse"/><xs:complexType name="contractCreateResponse"><xs:all><xs:element minOccurs="0" name="contractNew" type="contractnew:contractNewResponse"><xs:annotation><xs:documentation>
+						
+				</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="contractDeviceAdd" type="contractdeviceadd:contractDeviceAddResponse"><xs:annotation><xs:documentation>
+						
+				</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="contractWrite" type="contractwrite:contractWriteResponse"><xs:annotation><xs:documentation>
+						
+				</xs:documentation></xs:annotation></xs:element></xs:all></xs:complexType><xs:complexType name="serviceParametersListpartRequest"><xs:all><xs:element minOccurs="0" name="contractServiceParametersWrite" type="contractserviceparameterswrite:contractServiceParametersWriteRequest"><xs:annotation><xs:documentation>
+												
+										</xs:documentation></xs:annotation></xs:element></xs:all></xs:complexType><xs:complexType name="serviceParametersRequest"><xs:sequence><xs:element maxOccurs="unbounded" minOccurs="0" name="item" type="wsi:serviceParametersListpartRequest"/></xs:sequence></xs:complexType><xs:complexType name="serviceResourcesListpartRequest"><xs:all><xs:element minOccurs="0" name="contractServiceResourcesWrite" type="contractserviceresourceswrite:contractServiceResourcesWriteRequest"><xs:annotation><xs:documentation>
+												
+										</xs:documentation></xs:annotation></xs:element></xs:all></xs:complexType><xs:complexType name="serviceResourcesRequest"><xs:sequence><xs:element maxOccurs="unbounded" minOccurs="0" name="item" type="wsi:serviceResourcesListpartRequest"/></xs:sequence></xs:complexType><xs:complexType name="inputAttributes"><xs:all><xs:element minOccurs="0" name="contractNew" type="contractnew:contractNewRequest"><xs:annotation><xs:documentation>
+						
+				</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="contractDeviceAdd" type="contractdeviceadd:contractDeviceAddRequest"><xs:annotation><xs:documentation>
+						
+				</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="contractServicesAdd" type="contractservicesadd:contractServicesAddRequest"><xs:annotation><xs:documentation>
+						
+				</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="serviceResources" type="wsi:serviceResourcesRequest"/><xs:element minOccurs="0" name="serviceParameters" type="wsi:serviceParametersRequest"/><xs:element minOccurs="0" name="contractWrite" type="contractwrite:contractWriteRequest"><xs:annotation><xs:documentation>
+						
+				</xs:documentation></xs:annotation></xs:element></xs:all></xs:complexType><xs:complexType name="contractCreateRequest"><xs:all><xs:element minOccurs="0" name="inputAttributes" type="wsi:inputAttributes"/><xs:element minOccurs="0" name="sessionChangeRequest" type="sessionchange:sessionChangeRequest"/></xs:all></xs:complexType></xs:schema>
+  </wsdl:types>
+  <wsdl:message name="contractCreateResponse">
+    <wsdl:part element="sch9:contractCreateResponse" name="contractCreateResponse"/>
+  </wsdl:message>
+  <wsdl:message name="contractCreateRequest">
+    <wsdl:part element="sch9:contractCreateRequest" name="contractCreateRequest"/>
+  </wsdl:message>
+  <wsdl:portType name="ContractCreateService">
+    <wsdl:operation name="contractCreate">
+      <wsdl:input message="tns:contractCreateRequest" name="contractCreateRequest"/>
+      <wsdl:output message="tns:contractCreateResponse" name="contractCreateResponse"/>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="ContractCreateServiceSoap11" type="tns:ContractCreateService">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="contractCreate">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="contractCreateRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="contractCreateResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="ContractCreateService">
+    <wsdl:port binding="tns:ContractCreateServiceSoap11" name="ContractCreateServiceSoap11">
+      <soap:address location="/services"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

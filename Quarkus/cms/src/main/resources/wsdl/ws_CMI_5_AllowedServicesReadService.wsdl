@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:sch0="http://lhsgroup.com/lhsws/money" xmlns:sch1="http://lhsgroup.com/lhsws/svlany" xmlns:sch2="http://ericsson.com/services/ws_CMI_5/sessionchange" xmlns:sch3="http://ericsson.com/services/ws_CMI_5/allowedservicesread" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tns="http://ericsson.com/services/ws_CMI_5" targetNamespace="http://ericsson.com/services/ws_CMI_5">
+  <wsdl:types>
+    <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:lhsws="http://lhsgroup.com/lhsws/money" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://lhsgroup.com/lhsws/money"><xs:complexType name="money"><xs:sequence><xs:element name="amount" type="xs:double"/><xs:element name="currency" type="xs:string"/></xs:sequence></xs:complexType></xs:schema>
+    <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:lhsws="http://lhsgroup.com/lhsws/svlany" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://lhsgroup.com/lhsws/svlany"><xs:complexType name="svlany"><xs:sequence><xs:element name="content" type="xs:string"/></xs:sequence></xs:complexType></xs:schema>
+    <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:wsi="http://ericsson.com/services/ws_CMI_5/sessionchange" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://ericsson.com/services/ws_CMI_5/sessionchange"><xs:complexType name="valuesListpartRequest"><xs:all><xs:element name="key" type="xs:string"><xs:annotation><xs:documentation>
+													<![CDATA[<p> Name of the value that shall be changed. See release dependent documentation for supported keys</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element name="value" type="xs:string"><xs:annotation><xs:documentation>
+													<![CDATA[<p>New value for a named value.</p>]]>
+											</xs:documentation></xs:annotation></xs:element></xs:all></xs:complexType><xs:complexType name="valuesRequest"><xs:sequence><xs:element maxOccurs="unbounded" name="item" type="wsi:valuesListpartRequest"/></xs:sequence></xs:complexType><xs:complexType name="sessionChangeRequest"><xs:all><xs:annotation><xs:documentation>
+						<![CDATA[<p>
+						
+						</p>]]>
+				</xs:documentation></xs:annotation><xs:element minOccurs="0" name="values" type="wsi:valuesRequest"/></xs:all></xs:complexType></xs:schema>
+    <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:sessionchange="http://ericsson.com/services/ws_CMI_5/sessionchange" xmlns:wsi="http://ericsson.com/services/ws_CMI_5/allowedservicesread" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://ericsson.com/services/ws_CMI_5/allowedservicesread"><xs:import namespace="http://ericsson.com/services/ws_CMI_5/sessionchange"/><xs:element name="allowedServicesReadRequest" type="wsi:allowedServicesReadRequest"/><xs:element name="allowedServicesReadResponse" type="wsi:allowedServicesReadResponse"/><xs:complexType name="listSnCodeListpartResponse"><xs:all><xs:element minOccurs="0" name="sncode" type="xs:long"><xs:annotation><xs:documentation>
+																			<![CDATA[<p>Service code.</p>]]>
+																	</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="sncodePub" type="xs:string"><xs:annotation><xs:documentation>
+																			<![CDATA[<p>Public key of the service</p>]]>
+																	</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="serviceParamerterInd" type="xs:boolean"><xs:annotation><xs:documentation>
+																			<![CDATA[<p>Service parameter indicator.<ul><li>TRUE  = service parameter are available</li><li>FALSE = service parameter are not available</li></ul>
+																			</p>]]>
+																	</xs:documentation></xs:annotation></xs:element></xs:all></xs:complexType><xs:complexType name="listSnCodeResponse"><xs:sequence><xs:element maxOccurs="unbounded" minOccurs="0" name="item" type="wsi:listSnCodeListpartResponse"/></xs:sequence></xs:complexType><xs:complexType name="listSpCodeListpartResponse"><xs:all><xs:element minOccurs="0" name="listSnCode" type="wsi:listSnCodeResponse"/><xs:element minOccurs="0" name="spcode" type="xs:long"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Service package code.</p>]]>
+											</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="spcodePub" type="xs:string"><xs:annotation><xs:documentation>
+													<![CDATA[<p>Public key of the service package</p>]]>
+											</xs:documentation></xs:annotation></xs:element></xs:all></xs:complexType><xs:complexType name="listSpCodeResponse"><xs:sequence><xs:element maxOccurs="unbounded" minOccurs="0" name="item" type="wsi:listSpCodeListpartResponse"/></xs:sequence></xs:complexType><xs:complexType name="allowedServicesReadResponse"><xs:all><xs:annotation><xs:documentation>
+						<![CDATA[<p>Identifies a rateplan by the public or private key.</p>]]>
+				</xs:documentation></xs:annotation><xs:element minOccurs="0" name="rpcode" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Rateplan code.</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="rpcodePub" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Public key of the rateplan</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="rpVscode" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Rateplan version code. If no rateplan version is given then the current rateplan version is assumed.</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="listSpCode" type="wsi:listSpCodeResponse"/></xs:all></xs:complexType><xs:complexType name="inputAttributes"><xs:all><xs:annotation><xs:documentation>
+						<![CDATA[<p>Identifies a service package by the public or private key.</p>]]>
+				</xs:documentation></xs:annotation><xs:element minOccurs="0" name="contractTypeId" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>contract type is used in order to filter out CUG services for non-subscriber contracts</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="bopPkgId" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>BOP package identifier.</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="bopPkgIdPub" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Public key of a BOP package.</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="rpcode" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Rateplan code.</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="rpcodePub" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Public key of the rateplan</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="rpVscode" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Rateplan version code. If no rateplan version is given then the current rateplan version is assumed.</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="submId" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>TechnologyFlavour identifier.</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="submIdPub" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Public key of the submarket</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="plcode" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Networks identifier.</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="plcodePub" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Public key of the network</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="prgCode" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>pricegroup of the customer</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="actionId" type="xs:integer"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Service parameter action indicator.</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="contractType" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Type of the contract.<ul><li>V = VPN owner contract</li><li>A = Alternate line contract</li></ul>
+							</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="contracting" type="xs:boolean"><xs:annotation><xs:documentation>
+							<![CDATA[<p>If this is set to true, the command will not return core services and implicit services.</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="spcode" type="xs:long"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Service package code.</p>]]>
+					</xs:documentation></xs:annotation></xs:element><xs:element minOccurs="0" name="spcodePub" type="xs:string"><xs:annotation><xs:documentation>
+							<![CDATA[<p>Public key of the service package</p>]]>
+					</xs:documentation></xs:annotation></xs:element></xs:all></xs:complexType><xs:complexType name="allowedServicesReadRequest"><xs:all><xs:element minOccurs="0" name="inputAttributes" type="wsi:inputAttributes"/><xs:element minOccurs="0" name="sessionChangeRequest" type="sessionchange:sessionChangeRequest"/></xs:all></xs:complexType></xs:schema>
+  </wsdl:types>
+  <wsdl:message name="allowedServicesReadRequest">
+    <wsdl:part element="sch3:allowedServicesReadRequest" name="allowedServicesReadRequest"/>
+  </wsdl:message>
+  <wsdl:message name="allowedServicesReadResponse">
+    <wsdl:part element="sch3:allowedServicesReadResponse" name="allowedServicesReadResponse"/>
+  </wsdl:message>
+  <wsdl:portType name="AllowedServicesReadService">
+    <wsdl:operation name="allowedServicesRead">
+      <wsdl:input message="tns:allowedServicesReadRequest" name="allowedServicesReadRequest"/>
+      <wsdl:output message="tns:allowedServicesReadResponse" name="allowedServicesReadResponse"/>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="AllowedServicesReadServiceSoap11" type="tns:AllowedServicesReadService">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="allowedServicesRead">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="allowedServicesReadRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="allowedServicesReadResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="AllowedServicesReadService">
+    <wsdl:port binding="tns:AllowedServicesReadServiceSoap11" name="AllowedServicesReadServiceSoap11">
+      <soap:address location="/services"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

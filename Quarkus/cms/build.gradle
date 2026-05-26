@@ -1,0 +1,71 @@
+plugins {
+    id 'java'
+    id 'io.quarkus'
+}
+
+repositories {
+    mavenCentral()
+    mavenLocal()
+}
+
+dependencies {
+    implementation 'io.quarkus:quarkus-smallrye-openapi'
+    implementation enforcedPlatform("${quarkusPlatformGroupId}:${quarkusPlatformArtifactId}:${quarkusPlatformVersion}")
+    implementation 'io.quarkus:quarkus-arc'
+    implementation 'io.quarkus:quarkus-rest'
+    testImplementation 'io.rest-assured:rest-assured'
+
+    implementation 'jakarta.jws:jakarta.jws-api:3.0.0'
+    implementation 'jakarta.xml.ws:jakarta.xml.ws-api:3.0.0'
+    implementation("org.apache.commons:commons-lang3")
+
+    testImplementation 'io.quarkus:quarkus-junit5'
+    testImplementation 'io.quarkus:quarkus-junit5-mockito'
+    testImplementation 'org.mockito:mockito-core'
+    testImplementation 'org.mockito:mockito-junit-jupiter'
+    implementation 'io.quarkus:quarkus-resteasy-reactive-jackson'
+
+    implementation group: 'jakarta.xml.soap', name: 'jakarta.xml.soap-api', version: '1.4.0'
+}
+
+group 'api.cms'
+version '1.0-SNAPSHOT'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+test {
+    systemProperty "java.util.logging.manager", "org.jboss.logmanager.LogManager"
+}
+compileJava {
+    options.encoding = 'UTF-8'
+    options.compilerArgs << '-parameters'
+}
+
+compileTestJava {
+    options.encoding = 'UTF-8'
+}
+
+//// Utiliser une configuration différente pour wsimport pour éviter les conflits de versions
+//configurations {
+//    wsimport
+//}
+//
+//dependencies {
+//    wsimport 'com.sun.xml.ws:jaxws-tools:2.3.3'
+//}
+//
+//task wsimport(type: JavaExec) {
+//    main = 'com.sun.tools.ws.WsImport'
+//    classpath = configurations.wsimport
+//   args = [
+//            '-d', 'src/main/java',   // output directory
+//            '-s', 'src/main/java',   // source directory
+//           '-p', 'api.cms.generated', // package name
+//           'src/main/resources/wsdl/ws_CMI_5_ContractsSearchService.wsdl' // WSDL file
+//    ]
+//}
+//
+//compileJava.dependsOn wsimport
