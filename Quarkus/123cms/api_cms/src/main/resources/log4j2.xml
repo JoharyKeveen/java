@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration status="OFF">
+    <Properties>
+        <Property name="log_dir">./log</Property>
+        <property name="max_log">365</property>
+        <Property name="LOG_PATTERN">%d{yyyy-MM-dd'T'HH:mm:ss.SSSZ} %p %m%n</Property>
+    </Properties>
+
+    <Appenders>
+        <RollingFile  name="LogAppenderApicms" fileName="${log_dir}/application.log" filePattern="${log_dir}/application-%d{yyyy-MM-dd}.log">
+            <PatternLayout pattern="level=%-5level|%msg%n"/>
+            <Policies>
+                <TimeBasedTriggeringPolicy />
+            </Policies>
+            <DefaultRolloverStrategy>
+                <Delete basePath="${log_dir}" maxDepth="2">
+                    <IfLastModified age="${max_log}d" />
+                </Delete>
+            </DefaultRolloverStrategy>
+        </RollingFile>
+
+        <RollingFile  name="LogAppenderSoap" fileName="${log_dir}/soap.log" filePattern="${log_dir}/soap-%d{yyyy-MM-dd}.log">
+            <PatternLayout pattern="level=%-5level|%msg%n"/>
+            <Policies>
+                <TimeBasedTriggeringPolicy />
+            </Policies>
+            <DefaultRolloverStrategy>
+                <Delete basePath="${log_dir}" maxDepth="2">
+                    <IfLastModified age="${max_log}d" />
+                </Delete>
+            </DefaultRolloverStrategy>
+        </RollingFile>
+
+        <Console name="coreAppender" target="SYSTEM_OUT" follow="true">
+            <PatternLayout pattern="${LOG_PATTERN}"/>
+        </Console>
+    </Appenders>
+
+    <loggers>
+        <Logger name="ApicmsLogger" level="TRACE" >
+            <appender-ref ref="LogAppenderApicms" level="TRACE"/>
+        </Logger>
+
+        <Logger name="SoapRequestLogger" level="TRACE" >
+            <appender-ref ref="LogAppenderSoap" level="TRACE"/>
+        </Logger>
+
+        <Root level="trace">
+        </Root>
+    </loggers>
+</configuration>
